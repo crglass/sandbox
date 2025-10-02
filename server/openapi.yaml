@@ -1,0 +1,65 @@
+openapi: 3.0.3
+info:
+  title: Knowledge Objects Platform API
+  version: 1.0.0
+servers:
+  - url: http://localhost:4000/api
+paths:
+  /knowledge-objects:
+    get:
+      summary: List knowledge objects
+      parameters:
+        - in: query
+          name: region
+          schema:
+            type: string
+        - in: query
+          name: objectType
+          schema:
+            type: string
+      responses:
+        '200':
+          description: A paginated list of knowledge objects
+    post:
+      summary: Create a knowledge object
+      responses:
+        '201':
+          description: Created
+  /knowledge-objects/{id}:
+    get:
+      summary: Get knowledge object
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Knowledge object details
+  /knowledge-objects/{id}/versions:
+    post:
+      summary: Create new version
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        '201':
+          description: Version created
+  /collections/export:
+    post:
+      summary: Export collection report
+      responses:
+        '200':
+          description: Report generated
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+security:
+  - bearerAuth: []
